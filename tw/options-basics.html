@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="選單">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">首頁</a>
       <a href="options-basics.html" class="active">入門</a>
       <a href="strategies.html">策略</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">指標</a>
       <a href="mistakes.html">誤區</a>
       <a href="futures.html">期貨</a>
-      <span class="lang-switch"><a href="../options-basics.html">EN</a><a href="options-basics.html" class="on">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="../options-basics.html">EN</a><a href="options-basics.html" class="on">中</a></span>
+      <button class="nav-toggle" aria-label="選單" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -106,14 +108,14 @@
   <div class="wrap">
     <h2><span class="dot"></span>價內、價平、價外</h2>
     <p class="section-sub">描述履約價和現價相對位置的用語，台灣市場稱為「價性」。</p>
-    <table class="data">
+    <div class="table-scroll wide"><table class="data">
       <thead><tr><th>狀態</th><th>買權例子（股價 $100）</th><th>賣權例子（股價 $100）</th><th>意思</th></tr></thead>
       <tbody>
         <tr><td><strong>價內（ITM）</strong></td><td>履約價 $90 的買權</td><td>履約價 $110 的賣權</td><td>現在履約就有賺。有內含價值。</td></tr>
         <tr><td><strong>價平（ATM）</strong></td><td>履約價 $100 的買權</td><td>履約價 $100 的賣權</td><td>履約價 ≈ 現價。最「爆發」的選擇權 — 見<a href="greeks.html">Gamma</a>。</td></tr>
         <tr><td><strong>價外（OTM）</strong></td><td>履約價 $110 的買權</td><td>履約價 $90 的賣權</td><td>現在履約會賠錢。純時間價值。賣方的主戰場。</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="section-sub" style="margin-bottom:0;">賣方主要賣<strong>價外</strong>選擇權：對買方便宜、到期歸零機率高 — 而「歸零」正是賣方要的結果。</p>
   </div>
 </section>
@@ -230,7 +232,7 @@
   <div class="wrap">
     <h2><span class="dot"></span>下一步去哪裡</h2>
     <p class="section-sub">你已經會講這個語言了。建議的學習路徑：</p>
-    <div class="formula" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="formula formula-3">
       <div class="step"><div class="num">1</div><div class="val">αβγ</div><div class="lbl"><a href="greeks.html"><strong>希臘字母</strong></a> — 選擇權價格真正的驅動方式，賣方與買方各怎麼用</div></div>
       <div class="step"><div class="num">2</div><div class="val">♟</div><div class="lbl"><a href="strategies.html"><strong>策略手冊</strong></a> — 九種賣方結構，精確的進場與管理方式</div></div>
       <div class="step"><div class="num">3</div><div class="val">16</div><div class="lbl"><a href="rules.html"><strong>交易規則</strong></a> — 讓賣方活下去的十六條機械化規則</div></div>
@@ -293,7 +295,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; 成為莊家——電子報</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">每週：一筆附數學的選擇權交易想法、一個賭場真相、一個賭場回饋郵輪優惠。永久免費，隨時退訂。</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="訂閱電子報"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="訂閱電子報" frameborder="0" scrolling="no"></iframe><p class="substack-hint">請先在上方輸入 email，輸入後「訂閱」按鈕才會啟用。</p></div>
     </div>
   </div>
 </section>
@@ -310,9 +312,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>

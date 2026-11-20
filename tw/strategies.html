@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="選單">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">首頁</a>
       <a href="options-basics.html">入門</a>
       <a href="strategies.html" class="active">策略</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">指標</a>
       <a href="mistakes.html">誤區</a>
       <a href="futures.html">期貨</a>
-      <span class="lang-switch"><a href="../strategies.html">EN</a><a href="strategies.html" class="on">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="../strategies.html">EN</a><a href="strategies.html" class="on">中</a></span>
+      <button class="nav-toggle" aria-label="選單" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -200,7 +202,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; 成為莊家——電子報</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">每週：一筆附數學的選擇權交易想法、一個賭場真相、一個賭場回饋郵輪優惠。永久免費，隨時退訂。</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="訂閱電子報"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="訂閱電子報" frameborder="0" scrolling="no"></iframe><p class="substack-hint">請先在上方輸入 email，輸入後「訂閱」按鈕才會啟用。</p></div>
     </div>
   </div>
 </section>
@@ -217,9 +219,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>

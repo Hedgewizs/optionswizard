@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="Menu">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">Home</a>
       <a href="options-basics.html">Basics</a>
       <a href="strategies.html">Playbook</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">Metrics</a>
       <a href="mistakes.html">Mistakes</a>
       <a href="futures.html" class="active">Futures</a>
-      <span class="lang-switch"><a href="futures.html" class="on">EN</a><a href="tw/futures.html">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="futures.html" class="on">EN</a><a href="tw/futures.html">中</a></span>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -115,7 +117,7 @@
       <h3>Reading a specs table</h3>
       <p><strong>Example — crude oil (CL):</strong> contract size 1,000 barrels, tick $0.01, tick value $10. If CL moves from $99.04 to $99.05, that's one tick = <strong>$10 per contract</strong>. A $1.00 move = 100 ticks = <strong>$1,000</strong>. The math is always: <em>ticks × tick value = P&amp;L</em>.</p>
     </div>
-    <table class="data">
+    <div class="table-scroll wide"><table class="data">
       <tr><th>Contract</th><th>Underlying</th><th>Exchange</th><th>Size</th><th>Tick</th><th>Tick value</th><th>Approx. margin*</th></tr>
       <tr><td><strong>ES</strong></td><td>S&amp;P 500</td><td>CME</td><td>$50 × index</td><td>0.25</td><td>$12.50</td><td>~$13,000</td></tr>
       <tr><td><strong>NQ</strong></td><td>Nasdaq-100</td><td>CME</td><td>$20 × index</td><td>0.25</td><td>$5.00</td><td>~$18,000</td></tr>
@@ -125,7 +127,7 @@
       <tr><td><strong>GC</strong></td><td>Gold</td><td>COMEX</td><td>100 troy oz</td><td>$0.10</td><td>$10.00</td><td>~$11,500</td></tr>
       <tr><td><strong>SI</strong></td><td>Silver</td><td>COMEX</td><td>5,000 troy oz</td><td>$0.005</td><td>$25.00</td><td>~$12,500</td></tr>
       <tr><td><strong>HG</strong></td><td>Copper</td><td>COMEX</td><td>25,000 lbs</td><td>$0.0005</td><td>$12.50</td><td>~$7,000</td></tr>
-    </table>
+    </table></div>
     <div class="callout"><strong class="k" style="color:var(--gold);">*Verify with your broker — specs change.</strong> Margins move with volatility (exchanges raise them in stress), tick values are fixed but contract multipliers occasionally aren't, and your broker can require <em>more</em> than exchange minimums. Always check the current spec sheet before trading a contract for the first time.</div>
     <div class="callout tip"><strong class="k">Beginner on-ramp:</strong> <strong>micro</strong> contracts — MES (Micro E-mini S&amp;P) and MNQ (Micro E-mini Nasdaq) — are exactly <strong>one-tenth</strong> the size of ES/NQ. Same ticks, same behavior, one-tenth the P&amp;L per move. Learn the mechanics there before touching full size.</div>
   </div>
@@ -284,7 +286,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; iamthecasino.com &mdash; the letter</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">Weekly: one options trade idea with the math, one casino truth, one comp-cruise deal. Free forever. Unsubscribe anytime.</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="Subscribe to iamthecasino.com"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="Subscribe to iamthecasino.com" frameborder="0" scrolling="no"></iframe><p class="substack-hint">Enter your email in the box above — the Subscribe button activates once an email is entered.</p></div>
     </div>
   </div>
 </section>
@@ -300,9 +302,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function() {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>

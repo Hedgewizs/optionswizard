@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="Menu">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">首頁</a>
       <a href="options-basics.html">入門</a>
       <a href="strategies.html">策略</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">指標</a>
       <a href="mistakes.html">誤區</a>
       <a href="futures.html" class="active">期貨</a>
-      <span class="lang-switch"><a href="../futures.html">EN</a><a href="futures.html" class="on">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="../futures.html">EN</a><a href="futures.html" class="on">中</a></span>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -115,7 +117,7 @@
       <h3>怎麼看規格表</h3>
       <p><strong>範例——原油（CL）：</strong>合約大小 1,000 桶，最小跳動點 $0.01，每跳價值 $10。CL 從 $99.04 漲到 $99.05，就是一跳＝<strong>每口 $10</strong>。漲 $1.00＝100 跳＝<strong>$1,000</strong>。公式永遠是：<em>跳數 × 每跳價值 ＝ 損益</em>。</p>
     </div>
-    <table class="data">
+    <div class="table-scroll wide"><table class="data">
       <tr><th>合約</th><th>標的</th><th>交易所</th><th>合約大小</th><th>最小跳動點</th><th>每跳價值</th><th>保證金約*</th></tr>
       <tr><td><strong>ES</strong></td><td>S&amp;P 500</td><td>CME</td><td>$50 × 指數</td><td>0.25</td><td>$12.50</td><td>~$13,000</td></tr>
       <tr><td><strong>NQ</strong></td><td>那斯達克 100</td><td>CME</td><td>$20 × 指數</td><td>0.25</td><td>$5.00</td><td>~$18,000</td></tr>
@@ -125,7 +127,7 @@
       <tr><td><strong>GC</strong></td><td>黃金</td><td>COMEX</td><td>100 金衡盎司</td><td>$0.10</td><td>$10.00</td><td>~$11,500</td></tr>
       <tr><td><strong>SI</strong></td><td>白銀</td><td>COMEX</td><td>5,000 金衡盎司</td><td>$0.005</td><td>$25.00</td><td>~$12,500</td></tr>
       <tr><td><strong>HG</strong></td><td>銅</td><td>COMEX</td><td>25,000 磅</td><td>$0.0005</td><td>$12.50</td><td>~$7,000</td></tr>
-    </table>
+    </table></div>
     <div class="callout"><strong class="k" style="color:var(--gold);">*請與你的券商確認——規格會變。</strong>保證金隨波動調整（市況緊張時交易所會調高），跳動價值固定但合約乘數偶爾會改，而且你的券商要求的可能<em>高於</em>交易所最低標準。第一次交易某合約前，務必看最新的規格表。</div>
     <div class="callout tip"><strong class="k">新手入口：</strong><strong>微型</strong>合約——MES（微型 S&amp;P）、MNQ（微型那斯達克）——正好是 ES/NQ 的<strong>十分之一</strong>大小。同樣的跳動、同樣的走法，每跳損益十分之一。先在這裡練熟機制，再碰足額合約。</div>
   </div>
@@ -284,7 +286,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; 成為莊家——電子報</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">每週：一筆附數學的選擇權交易想法、一個賭場真相、一個賭場回饋郵輪優惠。永久免費，隨時退訂。</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="訂閱電子報"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="訂閱電子報" frameborder="0" scrolling="no"></iframe><p class="substack-hint">請先在上方輸入 email，輸入後「訂閱」按鈕才會啟用。</p></div>
     </div>
   </div>
 </section>
@@ -300,9 +302,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function() {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>

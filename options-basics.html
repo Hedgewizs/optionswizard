@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="Menu">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">Home</a>
       <a href="options-basics.html" class="active">Basics</a>
       <a href="strategies.html">Playbook</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">Metrics</a>
       <a href="mistakes.html">Mistakes</a>
       <a href="futures.html">Futures</a>
-      <span class="lang-switch"><a href="options-basics.html" class="on">EN</a><a href="tw/options-basics.html">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="options-basics.html" class="on">EN</a><a href="tw/options-basics.html">中</a></span>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -106,14 +108,14 @@
   <div class="wrap">
     <h2><span class="dot"></span>ITM, ATM, OTM: Moneyness</h2>
     <p class="section-sub">"Moneyness" just describes where the strike sits relative to the stock price right now.</p>
-    <table class="data">
+    <div class="table-scroll wide"><table class="data">
       <thead><tr><th>Term</th><th>Call example ($100 stock)</th><th>Put example ($100 stock)</th><th>What it means</th></tr></thead>
       <tbody>
         <tr><td><strong>In the money (ITM)</strong></td><td>$90 strike call</td><td>$110 strike put</td><td>Exercising <em>right now</em> would pay off. Has intrinsic value.</td></tr>
         <tr><td><strong>At the money (ATM)</strong></td><td>$100 strike call</td><td>$100 strike put</td><td>Strike ≈ stock price. The most "explosive" options — see <a href="greeks.html">Gamma</a>.</td></tr>
         <tr><td><strong>Out of the money (OTM)</strong></td><td>$110 strike call</td><td>$90 strike put</td><td>Exercising now would lose money. Pure time value. This is where premium sellers live.</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="section-sub" style="margin-bottom:0;">Premium sellers mostly sell <strong>OTM</strong> options: cheaper for buyers, high probability of expiring worthless — which is exactly what the seller wants.</p>
   </div>
 </section>
@@ -230,7 +232,7 @@
   <div class="wrap">
     <h2><span class="dot"></span>Where to Go Next</h2>
     <p class="section-sub">You now speak the language. Here's the recommended learning path:</p>
-    <div class="formula" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="formula formula-3">
       <div class="step"><div class="num">1</div><div class="val">αβγ</div><div class="lbl"><a href="greeks.html"><strong>The Greeks</strong></a> — how option prices actually move, and how sellers and buyers use each Greek</div></div>
       <div class="step"><div class="num">2</div><div class="val">♟</div><div class="lbl"><a href="strategies.html"><strong>The Playbook</strong></a> — nine premium-selling structures with exact setups and management</div></div>
       <div class="step"><div class="num">3</div><div class="val">16</div><div class="lbl"><a href="rules.html"><strong>The Rules</strong></a> — the sixteen mechanical rules that keep sellers alive</div></div>
@@ -293,7 +295,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; iamthecasino.com &mdash; the letter</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">Weekly: one options trade idea with the math, one casino truth, one comp-cruise deal. Free forever. Unsubscribe anytime.</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="Subscribe to iamthecasino.com"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="Subscribe to iamthecasino.com" frameborder="0" scrolling="no"></iframe><p class="substack-hint">Enter your email in the box above — the Subscribe button activates once an email is entered.</p></div>
     </div>
   </div>
 </section>
@@ -310,9 +312,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>

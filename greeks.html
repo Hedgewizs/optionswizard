@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="Menu">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">Home</a>
       <a href="options-basics.html">Basics</a>
       <a href="strategies.html">Playbook</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">Metrics</a>
       <a href="mistakes.html">Mistakes</a>
       <a href="futures.html">Futures</a>
-      <span class="lang-switch"><a href="greeks.html" class="on">EN</a><a href="tw/greeks.html">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="greeks.html" class="on">EN</a><a href="tw/greeks.html">中</a></span>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -144,7 +146,7 @@
   <div class="wrap">
     <h2><span class="dot"></span>The Greeks at a Glance</h2>
     <p class="section-sub">One table. Tape it to your monitor.</p>
-    <table class="data">
+    <div class="table-scroll wide"><table class="data">
       <thead><tr><th>Greek</th><th>Measures</th><th>Seller wants</th><th>Buyer wants</th></tr></thead>
       <tbody>
         <tr><td><strong>Delta (Δ)</strong></td><td>Price move per $1 stock move</td><td>Low, stable deltas (16Δ strikes); portfolio near delta-neutral</td><td>High delta for directional punch (or low delta for cheap lottery tickets)</td></tr>
@@ -153,7 +155,7 @@
         <tr><td><strong>Vega (ν)</strong></td><td>Price move per 1pt IV move</td><td><strong>High when selling</strong> — sell rich IV, profit as it falls</td><td><strong>Buy when IV is low</strong>; beware IV crush after events</td></tr>
         <tr><td><strong>Rho (ρ)</strong></td><td>Price move per 1% rate move</td><td colspan="2" style="text-align:center;color:var(--muted);">Negligible for 21–60 DTE trades; matters for LEAPS</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="callout"><strong class="k" style="color:var(--gold);">Beyond the big five:</strong> second-order Greeks exist — Vanna, Volga, Charm, Vomma and friends measure how the Greeks themselves interact (e.g. how delta changes as <em>volatility</em> moves). Market makers live in that world. You don't need it to start: Delta, Gamma, Theta, and Vega cover ~95% of practical retail decisions.</div>
   </div>
 </section>
@@ -225,7 +227,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; iamthecasino.com &mdash; the letter</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">Weekly: one options trade idea with the math, one casino truth, one comp-cruise deal. Free forever. Unsubscribe anytime.</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="Subscribe to iamthecasino.com"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="Subscribe to iamthecasino.com" frameborder="0" scrolling="no"></iframe><p class="substack-hint">Enter your email in the box above — the Subscribe button activates once an email is entered.</p></div>
     </div>
   </div>
 </section>
@@ -242,9 +244,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>

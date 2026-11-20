@@ -22,8 +22,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
-    <button class="nav-toggle" aria-label="選單">☰</button>
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">首頁</a>
       <a href="options-basics.html">入門</a>
       <a href="strategies.html">策略</a>
@@ -32,8 +31,11 @@
       <a href="metrics.html">指標</a>
       <a href="mistakes.html">誤區</a>
       <a href="futures.html">期貨</a>
-      <span class="lang-switch"><a href="../greeks.html">EN</a><a href="greeks.html" class="on">中</a></span>
     </nav>
+    <div class="header-actions">
+      <span class="lang-switch"><a href="../greeks.html">EN</a><a href="greeks.html" class="on">中</a></span>
+      <button class="nav-toggle" aria-label="選單" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
   </div>
 </header>
 <div class="page-hero">
@@ -144,7 +146,7 @@
   <div class="wrap">
     <h2><span class="dot"></span>希臘字母總表</h2>
     <p class="section-sub">一張表，印出來貼螢幕旁邊。</p>
-    <table class="data">
+    <div class="table-scroll wide"><table class="data">
       <thead><tr><th>希臘字母</th><th>衡量</th><th>賣方想要</th><th>買方想要</th></tr></thead>
       <tbody>
         <tr><td><strong>Delta</strong></td><td>股價動 $1，選擇權動多少</td><td>低且穩定的 Delta（16 Delta 履約價）；整體帳戶接近 Delta 中性</td><td>高 Delta 追求方向爆發力（或低 Delta 買便宜樂透）</td></tr>
@@ -153,7 +155,7 @@
         <tr><td><strong>Vega</strong></td><td>IV 動 1 點，選擇權動多少</td><td><strong>賣出時越高越好</strong> — 賣貴 IV，等它回落獲利</td><td><strong>IV 低時買進</strong>；小心事件後的 IV 崩跌</td></tr>
         <tr><td><strong>Rho</strong></td><td>利率動 1%，選擇權動多少</td><td colspan="2" style="text-align:center;color:var(--muted);">21–60 天期交易可忽略；長天期 LEAPS 才重要</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="callout"><strong class="k" style="color:var(--gold);">五大之外的世界：</strong>還有二階希臘字母 — Vanna、Volga、Charm、Vomma 等，衡量希臘字母彼此之間的交互作用（例如波動率變動時 Delta 怎麼變）。造市商活在那個世界。你不需要：Delta、Gamma、Theta、Vega 已經涵蓋散戶實戰約九成五的決策。</div>
   </div>
 </section>
@@ -225,7 +227,7 @@
     <div style="background:linear-gradient(135deg,#f5b942,#e8930c);border-radius:14px;padding:36px 24px;text-align:center;color:#1a1206;max-width:640px;margin:0 auto">
       <h2 style="color:#1a1206;margin:0 0 8px">&#x1F4EC; 成為莊家——電子報</h2>
       <p style="opacity:.8;margin:0 0 18px;max-width:520px;margin-left:auto;margin-right:auto">每週：一筆附數學的選擇權交易想法、一個賭場真相、一個賭場回饋郵輪優惠。永久免費，隨時退訂。</p>
-      <div style="max-width:480px;margin:0 auto"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" width="480" height="320" style="border:1px solid #EEE;background:#fff;max-width:100%;border-radius:8px" frameborder="0" scrolling="no" title="訂閱電子報"></iframe></div>
+      <div class="substack-embed"><iframe src="https://iamthecasinocombethehouse.substack.com/embed" title="訂閱電子報" frameborder="0" scrolling="no"></iframe><p class="substack-hint">請先在上方輸入 email，輸入後「訂閱」按鈕才會啟用。</p></div>
     </div>
   </div>
 </section>
@@ -242,9 +244,23 @@
 </footer>
 
 <script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {
-  document.querySelector('.main-nav').classList.toggle('open');
-});
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+  if(!toggle || !nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setOpen(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>
