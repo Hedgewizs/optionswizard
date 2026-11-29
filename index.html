@@ -16,12 +16,38 @@
 <title>OptionsWizard — Mechanical Premium-Selling Options Strategies</title>
 <meta name="description" content="OptionsWizard: a practical guide to mechanical, probability-based premium-selling options strategies — strangles, iron condors, the wheel, and the rules that keep sellers alive.">
 <link rel="stylesheet" href="styles.css">
+
+<link rel="canonical" href="https://optionswizard.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://optionswizard.com/">
+<meta property="og:title" content="OptionsWizard — Mechanical Premium-Selling Options Strategies">
+<meta property="og:description" content="OptionsWizard: a practical guide to mechanical, probability-based premium-selling options strategies — strangles, iron condors, the wheel, and the rules that keep sellers alive.">
+<meta property="og:image" content="https://optionswizard.com/assets/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://optionswizard.com/">
+<meta name="twitter:title" content="OptionsWizard — Mechanical Premium-Selling Options Strategies">
+<meta name="twitter:description" content="OptionsWizard: a practical guide to mechanical, probability-based premium-selling options strategies — strangles, iron condors, the wheel, and the rules that keep sellers alive.">
+<meta name="twitter:image" content="https://optionswizard.com/assets/logo.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "OptionsWizard",
+  "url": "https://optionswizard.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://optionswizard.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<link rel="preload" as="image" href="/assets/logo.webp" type="image/webp">
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">Ω</span>Options<em>Wizard</em></a>
+    <a class="brand" href="index.html"><img src="/assets/logo.webp" alt="OptionsWizard" style="height:44px;vertical-align:middle;border-radius:50%"></a>
     <nav class="main-nav" id="mainNav">
       <a href="index.html" class="active">Home</a>
       <a href="options-basics.html">Basics</a>
@@ -361,6 +387,42 @@
     if(nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
   });
 })();
+</script>
+
+<!-- Cookie consent banner -->
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:16px 20px;z-index:9999;font-size:.88rem;color:var(--text);box-shadow:0 -4px 20px rgba(0,0,0,.3)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1080px;margin:0 auto">
+    <p style="margin:0;max-width:600px">We use cookies for analytics (GA4) and ads (AdSense). By continuing, you accept our <a href="/privacy-policy.html" style="color:var(--gold)">Privacy Policy</a>.</p>
+    <div style="display:flex;gap:12px">
+      <button id="cookie-accept" class="btn btn-primary" style="padding:8px 16px;font-size:.85rem">Accept</button>
+      <button id="cookie-decline" class="btn btn-ghost" style="padding:8px 16px;font-size:.85rem">Decline</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var banner = document.getElementById('cookie-banner');
+  var accepted = localStorage.getItem('cookie-consent');
+  if (!accepted) { banner.style.display = 'block'; }
+  document.getElementById('cookie-accept').addEventListener('click', function(){
+    localStorage.setItem('cookie-consent', 'accepted');
+    banner.style.display = 'none';
+  });
+  document.getElementById('cookie-decline').addEventListener('click', function(){
+    localStorage.setItem('cookie-consent', 'declined');
+    banner.style.display = 'none';
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll('a').forEach(function(link){
+  link.addEventListener('click', function(){
+    if (typeof gtag === 'function') {
+      gtag('event', 'link_click', { link_url: this.href, link_text: this.textContent.trim() });
+    }
+  });
+});
 </script>
 </body>
 </html>
